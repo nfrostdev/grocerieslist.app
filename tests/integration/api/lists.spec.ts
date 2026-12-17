@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest'
-import { Miniflare } from 'miniflare'
+import { Miniflare, convertV4MiniflareOptions } from 'miniflare'
 import { readFileSync } from 'fs'
 import { resolve } from 'path'
 import { handleProvision, handleJoin, handlePoll, handleUpsertItem, handleMintToken, handleRevokeToken, handleDeleteList } from '../../../functions/api/_shared/handlers'
@@ -10,11 +10,11 @@ let mf: Miniflare
 let db: D1Database
 
 beforeAll(async () => {
-  mf = new Miniflare({
+  mf = new Miniflare(convertV4MiniflareOptions({
     script: 'export default { fetch: () => new Response(\'ok\') }',
     modules: true,
     d1Databases: ['DB']
-  })
+  }))
   db = await mf.getD1Database('DB') as unknown as D1Database
   // D1 exec() processes one statement per line — flatten each statement before executing
   const statements = schema
